@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Ti 🌹</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+    font-family:"Segoe UI", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #351a25 0%,
+            #170b11 50%,
+            #070307 100%
+        );
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.star{
+
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    background:#ffe8ef;
+
+    border-radius:50%;
+
+    opacity:.5;
+
+    box-shadow:
+        0 0 6px #ffb5c8;
+
+    animation:
+        twinkle 3s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+    }
+
+    to{
+        opacity:.8;
+    }
+
+}
+
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container{
+
+    width:100%;
+    max-width:900px;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:5;
+
+    padding:20px;
+
+}
+
+
+/* =========================
+   TITULO
+========================= */
+
+h1{
+
+    font-size:
+        clamp(3rem,8vw,5.5rem);
+
+    color:#f9d7e0;
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 8px rgba(255,120,150,.6),
+        0 0 20px rgba(255,80,120,.35);
+
+}
+
+
+/* =========================
+   TEXTO
+========================= */
+
+.subtitle{
+
+    margin-top:10px;
+
+    font-size:
+        clamp(.9rem,3vw,1.3rem);
+
+    letter-spacing:3px;
+
+    color:#efc1cf;
+
+}
+
+
+/* =========================
+   BOTON
+========================= */
+
+button{
+
+    margin-top:35px;
+
+    padding:16px 38px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d85a7c,
+            #a93457
+        );
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 6px 25px rgba(180,50,80,.35);
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.06);
+
+    box-shadow:
+        0 8px 30px rgba(230,90,120,.5);
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+
+/* =========================
+   AREA DEL RAMO
+========================= */
+
+.bouquet{
+
+    position:relative;
+
+    width:100%;
+
+    height:500px;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+}
+
+.bouquet.show{
+
+    display:flex;
+
+}
+
+
+/* =========================
+   LUZ DEL RAMO
+========================= */
+
+.bouquet-glow{
+
+    position:absolute;
+
+    width:380px;
+    height:280px;
+
+    bottom:100px;
+
+    background:#c9476b;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.13;
+
+    animation:
+        softGlow 4s infinite alternate;
+
+}
+
+@keyframes softGlow{
+
+    from{
+        transform:scale(.9);
+        opacity:.10;
+    }
+
+    to{
+        transform:scale(1.08);
+        opacity:.18;
+    }
+
+}
+
+
+/* =========================
+   RAMO
+========================= */
+
+.flowers{
+
+    position:absolute;
+
+    width:430px;
+
+    height:440px;
+
+    bottom:30px;
+
+}
+
+
+/* =========================
+   TALLOS
+========================= */
+
+.stem{
+
+    position:absolute;
+
+    bottom:25px;
+
+    width:8px;
+
+    height:300px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #153b25,
+            #55956a,
+            #153b25
+        );
+
+    box-shadow:
+        0 0 7px rgba(90,170,110,.35);
+
+    transform-origin:bottom;
+
+    animation:
+        stemAppear 1.8s forwards;
+
+}
+
+
+@keyframes stemAppear{
+
+    from{
+        transform:scaleY(0);
+    }
+
+    to{
+        transform:scaleY(1);
+    }
+
+}
+
+
+/* posiciones tallos */
+
+.stem1{
+    left:205px;
+    height:310px;
+}
+
+.stem2{
+    left:145px;
+    height:270px;
+    transform:rotate(-10deg);
+}
+
+.stem3{
+    left:265px;
+    height:275px;
+    transform:rotate(10deg);
+}
+
+.stem4{
+    left:95px;
+    height:235px;
+    transform:rotate(-18deg);
+}
+
+.stem5{
+    left:315px;
+    height:240px;
+    transform:rotate(18deg);
+}
+
+
+/* =========================
+   HOJAS
+========================= */
+
+.leaf{
+
+    position:absolute;
+
+    width:90px;
+    height:38px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #183f27,
+            #58966b
+        );
+
+    border-radius:
+        100% 0 100% 0;
+
+    box-shadow:
+        0 0 8px rgba(90,180,110,.35);
+
+    opacity:0;
+
+    animation:
+        leafAppear 1s 1.5s forwards;
+
+}
+
+
+/* posiciones hojas */
+
+.leaf1{
+    left:135px;
+    bottom:160px;
+    transform:rotate(-30deg);
+}
+
+.leaf2{
+    left:225px;
+    bottom:190px;
+    transform:rotate(25deg);
+}
+
+.leaf3{
+    left:80px;
+    bottom:120px;
+    transform:rotate(-25deg);
+}
+
+.leaf4{
+    left:280px;
+    bottom:130px;
+    transform:rotate(30deg);
+}
+
+
+@keyframes leafAppear{
+
+    from{
+        opacity:0;
+        transform:scale(0);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+
+/* =========================
+   ROSAS
+========================= */
+
+.rose{
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    transform:scale(0);
+
+    animation:
+        roseAppear 1.5s forwards,
+        roseFloat 5s 3s infinite ease-in-out;
+
+}
+
+
+/* tamaños */
+
+.rose.big{
+
+    width:180px;
+    height:180px;
+
+}
+
+.rose.small{
+
+    width:125px;
+    height:125px;
+
+}
+
+
+/* posiciones */
+
+.rose1{
+
+    left:125px;
+    bottom:290px;
+
+    animation-delay:
+        .3s,3s;
+
+    z-index:5;
+
+}
+
+.rose2{
+
+    left:45px;
+    bottom:250px;
+
+    animation-delay:
+        .6s,3.2s;
+
+    z-index:4;
+
+}
+
+.rose3{
+
+    left:220px;
+    bottom:250px;
+
+    animation-delay:
+        .8s,3.4s;
+
+    z-index:4;
+
+}
+
+.rose4{
+
+    left:0;
+    bottom:195px;
+
+    animation-delay:
+        1s,3.6s;
+
+    z-index:3;
+
+}
+
+.rose5{
+
+    left:285px;
+    bottom:195px;
+
+    animation-delay:
+        1.2s,3.8s;
+
+    z-index:3;
+
+}
+
+
+@keyframes roseAppear{
+
+    0%{
+
+        transform:
+            scale(0)
+            rotate(-20deg);
+
+        opacity:0;
+
+    }
+
+    70%{
+
+        transform:
+            scale(1.08)
+            rotate(5deg);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            scale(1)
+            rotate(0);
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes roseFloat{
+
+    0%,100%{
+        margin-top:0;
+    }
+
+    50%{
+        margin-top:-7px;
+    }
+
+}
+
+
+/* =========================
+   PETALOS
+========================= */
+
+.petal{
+
+    position:absolute;
+
+    width:75px;
+    height:105px;
+
+    left:37px;
+    top:22px;
+
+    border-radius:
+        70% 30%
+        65% 35%;
+
+    transform-origin:
+        bottom center;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 25%,
+            #ffd9e3,
+            #e86688 35%,
+            #a63855 75%,
+            #671f34
+        );
+
+    box-shadow:
+
+        inset
+        -7px -10px 15px
+        rgba(70,10,30,.35),
+
+        0 0 7px
+        rgba(255,120,150,.45);
+
+}
+
+
+/* rosas grandes */
+
+.big .petal{
+
+    width:90px;
+    height:115px;
+
+    left:45px;
+    top:28px;
+
+}
+
+
+/* rosas pequeñas */
+
+.small .petal{
+
+    width:63px;
+    height:88px;
+
+    left:31px;
+    top:18px;
+
+}
+
+
+/* posiciones */
+
+.p1{
+    transform:rotate(0);
+}
+
+.p2{
+    transform:rotate(45deg);
+}
+
+.p3{
+    transform:rotate(90deg);
+}
+
+.p4{
+    transform:rotate(135deg);
+}
+
+.p5{
+    transform:rotate(180deg);
+}
+
+.p6{
+    transform:rotate(225deg);
+}
+
+.p7{
+    transform:rotate(270deg);
+}
+
+.p8{
+    transform:rotate(315deg);
+}
+
+
+/* =========================
+   CENTRO DE ROSA
+========================= */
+
+.center{
+
+    position:absolute;
+
+    width:60px;
+    height:60px;
+
+    left:45px;
+    top:45px;
+
+    border-radius:45%;
+
+    z-index:10;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffe5ec,
+            #e86688 40%,
+            #8d2945
+        );
+
+    box-shadow:
+
+        0 0 8px
+        rgba(255,200,215,.7),
+
+        0 0 18px
+        rgba(220,70,110,.45);
+
+}
+
+
+/* centro grande */
+
+.big .center{
+
+    width:72px;
+    height:72px;
+
+    left:54px;
+    top:54px;
+
+}
+
+
+/* centro pequeño */
+
+.small .center{
+
+    width:50px;
+    height:50px;
+
+    left:38px;
+    top:38px;
+
+}
+
+
+/* =========================
+   BASE DEL RAMO
+========================= */
+
+.base{
+
+    position:absolute;
+
+    bottom:5px;
+
+    left:50%;
+
+    transform:
+        translateX(-50%);
+
+    width:270px;
+
+    height:25px;
+
+    border-radius:50%;
+
+    border:
+        2px solid
+        rgba(220,100,130,.55);
+
+    box-shadow:
+
+        0 0 12px
+        rgba(220,80,120,.4);
+
+}
+
+
+/* =========================
+   DESTELLOS SUAVES
+========================= */
+
+.spark{
+
+    position:absolute;
+
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#fff0f5;
+
+    box-shadow:
+        0 0 10px #ffb5c8;
+
+    opacity:0;
+
+    animation:
+        sparkle 3s infinite;
+
+}
+
+
+.spark1{
+    left:80px;
+    top:100px;
+    animation-delay:2s;
+}
+
+.spark2{
+    right:90px;
+    top:150px;
+    animation-delay:2.8s;
+}
+
+.spark3{
+    left:150px;
+    top:50px;
+    animation-delay:3.5s;
+}
+
+.spark4{
+    right:150px;
+    top:90px;
+    animation-delay:4.2s;
+}
+
+
+@keyframes sparkle{
+
+    0%,100%{
+        opacity:0;
+        transform:scale(.3);
+    }
+
+    50%{
+        opacity:.8;
+        transform:scale(1.4);
+    }
+
+}
+
+
+/* =========================
+   OCULTAR
+========================= */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media(max-width:600px){
+
+    .flowers{
+
+        transform:
+            scale(.72);
+
+        transform-origin:
+            bottom center;
+
+    }
+
+    .bouquet{
+
+        height:430px;
+
+    }
+
+    h1{
+
+        font-size:3rem;
+
+    }
+
+    .subtitle{
+
+        font-size:.85rem;
+
+        letter-spacing:2px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ESTRELLAS -->
+
+<div
+class="stars"
+id="stars">
+</div>
+
+
+<div class="container">
+
+
+    <!-- TEXTO INICIAL -->
+
+    <h1>
+        🌹 PARA TI 🌹
+    </h1>
+
+
+    <div class="subtitle">
+
+        LAS MAS MALVIBROSA DE NEGOCIOS
+
+    </div>
+
+
+    <!-- BOTON -->
+
+    <button id="roseButton">
+
+        🌹 DAME UN RAMO 🌹
+
+    </button>
+
+
+    <!-- RAMO -->
+
+    <div
+    class="bouquet"
+    id="bouquet">
+
+
+        <div class="bouquet-glow"></div>
+
+
+        <div class="flowers">
+
+
+            <!-- TALLOS -->
+
+            <div class="stem stem1"></div>
+
+            <div class="stem stem2"></div>
+
+            <div class="stem stem3"></div>
+
+            <div class="stem stem4"></div>
+
+            <div class="stem stem5"></div>
+
+
+            <!-- HOJAS -->
+
+            <div class="leaf leaf1"></div>
+
+            <div class="leaf leaf2"></div>
+
+            <div class="leaf leaf3"></div>
+
+            <div class="leaf leaf4"></div>
+
+
+            <!-- ROSA CENTRAL -->
+
+            <div class="rose big rose1">
+
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="petal p7"></div>
+                <div class="petal p8"></div>
+
+                <div class="center"></div>
+
+            </div>
+
+
+            <!-- ROSA IZQUIERDA -->
+
+            <div class="rose rose2">
+
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="petal p7"></div>
+                <div class="petal p8"></div>
+
+                <div class="center"></div>
+
+            </div>
+
+
+            <!-- ROSA DERECHA -->
+
+            <div class="rose rose3">
+
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="petal p7"></div>
+                <div class="petal p8"></div>
+
+                <div class="center"></div>
+
+            </div>
+
+
+            <!-- ROSA PEQUEÑA IZQUIERDA -->
+
+            <div class="rose small rose4">
+
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="petal p7"></div>
+                <div class="petal p8"></div>
+
+                <div class="center"></div>
+
+            </div>
+
+
+            <!-- ROSA PEQUEÑA DERECHA -->
+
+            <div class="rose small rose5">
+
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="petal p7"></div>
+                <div class="petal p8"></div>
+
+                <div class="center"></div>
+
+            </div>
+
+
+            <!-- DESTELLOS -->
+
+            <div class="spark spark1"></div>
+
+            <div class="spark spark2"></div>
+
+            <div class="spark spark3"></div>
+
+            <div class="spark spark4"></div>
+
+
+            <!-- BASE -->
+
+            <div class="base"></div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+const stars =
+document.getElementById("stars");
+
+
+for(let i=0;i<70;i++){
+
+    const star =
+    document.createElement("div");
+
+    star.className="star";
+
+    star.style.left =
+        Math.random()*100+"%";
+
+    star.style.top =
+        Math.random()*100+"%";
+
+    star.style.animationDelay =
+        Math.random()*3+"s";
+
+    stars.appendChild(star);
+
+}
+
+
+/* =========================
+   BOTON
+========================= */
+
+const button =
+document.getElementById("roseButton");
+
+const bouquet =
+document.getElementById("bouquet");
+
+
+button.addEventListener("click",()=>{
+
+    /* desaparecer boton */
+
+    button.classList.add("hidden");
+
+
+    /* mostrar ramo */
+
+    bouquet.classList.add("show");
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
